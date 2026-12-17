@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سند العقارية | عقارات في جميع ولايات السودان</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+// ألوان الهوية: عدّلها هنا لتطابق الشعار
+tailwind.config={theme:{extend:{colors:{ink:'#14202e',gold:'#c29b38',sand:'#f7f3ea'},fontFamily:{sans:['Cairo','sans-serif']}}}}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}section[id]{scroll-margin-top:80px}
+.btn{background:#c29b38;color:#14202e;font-weight:700;border-radius:8px;padding:.7rem 1.4rem}
+.field{width:100%;border:1px solid #d9d2c0;border-radius:8px;padding:.7rem;background:#fff;color:#14202e}
+.frame{outline:1px solid #c29b3899;outline-offset:-10px}
+:focus-visible{outline:3px solid #c29b38;outline-offset:2px}
+</style>
+</head>
+<body class="font-sans bg-sand text-ink">
+
+<header class="sticky top-0 z-30 bg-ink text-white border-b border-gold">
+ <div class="max-w-6xl mx-auto px-4 h-[72px] flex items-center justify-between">
+  <a href="#home" class="flex items-center gap-2 font-bold text-gold"><img src="logo.png" alt="" class="h-11 w-auto" onerror="this.remove()">سند العقارية</a>
+  <nav id="nav" class="hidden lg:flex absolute lg:static top-[72px] inset-x-0 bg-ink flex-col lg:flex-row gap-5 p-5 lg:p-0 text-sm">
+   <a href="#home">الرئيسية</a><a href="#props">عقاراتنا</a><a href="#services">خدماتنا</a><a href="#stats">عن الشركة</a><a href="#contact">تواصل معنا</a>
+  </nav>
+  <div class="flex gap-2"><a href="#contact" class="btn text-sm !py-2">احجز معاينة</a><button id="menu" class="lg:hidden text-2xl px-2" aria-label="القائمة">☰</button></div>
+ </div>
+</header>
+
+<section id="home" class="relative min-h-[520px] flex items-center bg-ink text-white overflow-hidden">
+ <svg class="absolute inset-0 w-full h-full" viewBox="0 0 1200 520" preserveAspectRatio="xMinYMax slice" aria-hidden="true">
+  <rect width="1200" height="520" fill="#24384c"/><path fill="#d9c9a3" d="M70 200h330v30H70zM110 230h260v190H110zM370 290h180v130H370z"/>
+  <path fill="#f0c66a" d="M135 250h210v65H135zM135 340h90v80h-90zM250 340h95v80h-95zM395 315h130v105H395z"/><rect y="420" width="1200" height="100" fill="#1d5269"/>
+ </svg>
+ <img src="hero.jpg" alt="" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()">
+ <div class="absolute inset-0 bg-gradient-to-l from-transparent to-transparent bg-ink/50"></div>
+ <div class="relative max-w-6xl w-full mx-auto px-4 pb-16">
+  <p class="text-gold font-semibold mb-3">وجهتك العقارية في السودان</p>
+  <h1 class="text-4xl md:text-6xl font-extrabold leading-snug">اكتشف منزل أحلامك<br><span class="text-gold">بأرقى الأحياء</span></h1>
+  <p class="mt-4 max-w-md">فلل ومنازل وشقق وأراضٍ مختارة في جميع ولايات السودان.</p>
+ </div>
+</section>
+
+<div class="relative z-10 max-w-5xl mx-auto px-4 -mt-16">
+ <form id="search" class="bg-white rounded-xl shadow-xl p-4">
+  <div class="flex gap-6 border-b mb-4" id="tabs">
+   <button type="button" data-deal="شراء">شراء</button><button type="button" data-deal="إيجار">إيجار</button><button type="button" data-deal="استثمار">استثمار</button>
+  </div>
+  <div class="grid gap-3 md:grid-cols-4">
+   <select id="fState" class="field" aria-label="الولاية"><option value="">كل الولايات</option></select>
+   <select id="fType" class="field" aria-label="نوع العقار"><option value="">كل أنواع العقار</option><option>فيلا</option><option>منزل</option><option>شقة</option><option>أرض</option></select>
+   <select id="fPrice" class="field" aria-label="السعر"></select>
+   <button class="btn">ابحث عن عقار</button>
+  </div>
+ </form>
+</div>
+
+<section id="props" class="max-w-5xl mx-auto px-4 py-16">
+ <h2 class="text-3xl font-extrabold text-center">أحدث العقارات المميزة</h2>
+ <p id="count" class="text-center mt-2 mb-8" aria-live="polite"></p>
+ <div id="cards" class="grid md:grid-cols-2 gap-7"></div>
+ <div id="empty" class="hidden text-center"><p class="mb-4">لا يوجد عقار مطابق. غيّر خيارات البحث أو اعرض الكل.</p><button id="reset" class="btn">عرض كل العقارات</button></div>
+</section>
+
+<section id="services" class="bg-[#efe8d8] py-16">
+ <div class="max-w-5xl mx-auto px-4">
+  <h2 class="text-3xl font-extrabold text-center mb-8">خدماتنا العقارية</h2>
+  <div id="serv" class="grid md:grid-cols-2 gap-5"></div>
+ </div>
+</section>
+
+<section id="stats" class="frame bg-ink text-white py-14">
+ <!-- أرقام تجريبية: استبدلها بأرقام الشركة الحقيقية -->
+ <div class="max-w-5xl mx-auto px-4 grid grid-cols-3 text-center gap-3">
+  <div><b class="block text-3xl md:text-5xl text-gold">+50</b>مشروع</div>
+  <div><b class="block text-3xl md:text-5xl text-gold">+300</b>وحدة مباعة</div>
+  <div><b class="block text-3xl md:text-5xl text-gold">10</b>سنوات خبرة</div>
+ </div>
+</section>
+
+<section id="contact" class="max-w-5xl mx-auto px-4 py-16">
+ <div class="frame bg-ink text-white rounded-xl p-7 md:p-12 text-center">
+  <h2 class="text-2xl md:text-3xl font-extrabold">هل تبحث عن عقارك المثالي؟<br>احصل على استشارة عقارية مجانية</h2>
+  <form id="book" class="grid md:grid-cols-2 gap-3 mt-7">
+   <input id="name" class="field" placeholder="الاسم الكامل" aria-label="الاسم الكامل" required>
+   <input id="phone" class="field" type="tel" placeholder="رقم الهاتف" aria-label="رقم الهاتف" required>
+   <select id="pick" class="field md:col-span-2" aria-label="العقار"><option value="">استشارة عامة</option></select>
+   <button class="btn md:col-span-2">إرسال الطلب عبر واتساب</button>
+  </form>
+ </div>
+</section>
+
+<footer class="bg-ink text-white border-t-2 border-gold">
+ <div class="max-w-5xl mx-auto px-4 py-10 grid gap-8 md:grid-cols-3 text-sm">
+  <div><div class="flex items-center gap-2 text-gold font-bold text-lg"><img src="logo.png" alt="" class="h-12 w-auto" onerror="this.remove()">سند العقارية</div><p class="mt-3">بيع وشراء وإيجار واستثمار عقاري في جميع ولايات السودان.</p></div>
+  <div class="flex flex-col gap-2"><b class="text-gold">روابط سريعة</b><a href="#props">عقاراتنا</a><a href="#services">خدماتنا</a><a href="#contact">احجز معاينة</a></div>
+  <div class="flex flex-col gap-2"><b class="text-gold">تواصل معنا</b><a href="tel:0919038899">هاتف: <bdi dir="ltr">0919038899</bdi></a><a href="https://wa.me/249919038899" target="_blank" rel="noopener">واتساب</a></div>
+ </div>
+ <p class="text-center text-xs py-4 border-t border-white/10">جميع الحقوق محفوظة © سند العقارية 2026</p>
+</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+// بيانات تجريبية: عدّل العقارات والأسعار هنا، وارفع الصور p1.jpg إلى p4.jpg
+const P=[
+ {n:'فيلا النخيل الفاخرة',s:'الخرطوم',t:'فيلا',d:'شراء',p:450000000,r:5,b:5,a:600,i:'p1.jpg'},
+ {n:'منزل النيل العائلي',s:'نهر النيل',t:'منزل',d:'شراء',p:180000000,r:4,b:3,a:400,i:'p2.jpg'},
+ {n:'شقة الكورنيش الحديثة',s:'البحر الأحمر',t:'شقة',d:'إيجار',p:900000,r:3,b:2,a:180,i:'p3.jpg'},
+ {n:'أرض استثمارية مميزة',s:'الجزيرة',t:'أرض',d:'استثمار',p:95000000,r:0,b:0,a:800,i:'p4.jpg'}];
+const states=['الخرطوم','الجزيرة','البحر الأحمر','نهر النيل','الشمالية','كسلا','القضارف','سنار','النيل الأبيض','النيل الأزرق','شمال كردفان','جنوب كردفان','غرب كردفان','شمال دارفور','جنوب دارفور','شرق دارفور','غرب دارفور','وسط دارفور'];
+states.forEach(s=>$('fState').add(new Option(s)));
+const money=v=>v.toLocaleString('en')+' ج.س'+'';
+const art='<svg viewBox="0 0 400 220" class="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMid slice"><rect width="400" height="220" fill="#8fb0c4"/><path fill="#eee3c8" d="M60 70h220v20H60zM80 90h180v90H80zM260 120h80v60h-80z"/><path fill="#c29b38" d="M100 105h140v25H100zM100 145h45v35h-45z"/><rect y="180" width="400" height="40" fill="#14202e"/></svg>';
+$('cards').innerHTML=P.map((x,k)=>`<article class="bg-white rounded-xl overflow-hidden border border-[#e6dfcd] shadow-sm">
+<div class="relative h-56">${art}<img src="${x.i}" alt="${x.n}" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()"><span class="absolute top-3 left-3 bg-gold rounded-full px-3 py-1 text-xs font-bold">${x.d}</span></div>
+<div class="p-5"><h3 class="font-bold text-lg">${x.n} - ${x.s}</h3><p class="text-[#8a6a14] font-extrabold text-2xl my-1">${money(x.p)}${x.d=='إيجار'?' / شهرياً':''}</p>
+<p class="flex flex-wrap gap-4 text-sm mb-4">${x.r?`<span>الغرف: ${x.r}</span><span>الحمامات: ${x.b}</span>`:''}<span>المساحة: ${x.a} م²</span></p>
+<button data-book="${k}" class="w-full border border-gold rounded-lg py-2 font-bold hover:bg-gold">احجز معاينة الآن</button></div></article>`).join('');
+P.forEach((x,k)=>$('pick').add(new Option(x.n+' - '+x.s,k)));
+[['بيع وشراء','نرافقك من اختيار العقار حتى إتمام إجراءات نقل الملكية.'],['استثمار عقاري','فرص مدروسة في الأراضي والعقارات السكنية والتجارية.'],['إدارة أملاك','متابعة التأجير والتحصيل والصيانة نيابة عنك.'],['استشارات عقارية','رأي واضح في السعر والموقع قبل أن تتخذ قرارك.']]
+.forEach(([t,d])=>$('serv').insertAdjacentHTML('beforeend',`<div class="bg-white rounded-xl p-6 border-r-4 border-gold"><h3 class="font-bold text-xl mb-1">${t}</h3><p>${d}</p></div>`));
+
+let deal='';
+function prices(){
+ const o=deal=='إيجار'?[['','كل الأسعار'],['0-1000000','حتى مليون'],['1000000-1e12','أكثر من مليون']]:[['','كل الأسعار'],['0-100000000','حتى 100 مليون'],['100000000-300000000','100 - 300 مليون'],['300000000-1e12','أكثر من 300 مليون']];
+ $('fPrice').innerHTML=o.map(([v,t])=>`<option value="${v}">${t}</option>`).join('');
+}
+function filter(){
+ const s=$('fState').value,t=$('fType').value,[min,max]=$('fPrice').value.split('-').map(Number);
+ let n=0;
+ [...$('cards').children].forEach((el,k)=>{const x=P[k];
+  const ok=(!deal||x.d==deal)&&(!s||x.s==s)&&(!t||x.t==t)&&(!$('fPrice').value||(x.p>=min&&x.p<=max));
+  el.hidden=!ok;n+=ok;});
+ $('count').textContent='عدد العقارات المعروضة: '+n;
+ $('empty').classList.toggle('hidden',n>0);
+ document.querySelectorAll('[data-deal]').forEach(b=>{b.className='pb-2 font-bold border-b-4 '+(b.dataset.deal==deal?'border-gold':'border-transparent');b.setAttribute('aria-pressed',b.dataset.deal==deal)});
+}
+// الضغط على التبويب المحدد مرة أخرى يعرض الكل
+$('tabs').onclick=e=>{const d=e.target.dataset.deal;if(!d)return;deal=deal==d?'':d;prices();filter()};
+$('search').onchange=filter;
+$('search').onsubmit=e=>{e.preventDefault();filter();$('props').scrollIntoView()};
+$('reset').onclick=()=>{deal='';$('search').reset();prices();filter()};
+$('cards').onclick=e=>{const k=e.target.dataset.book;if(k==null)return;$('pick').value=k;$('contact').scrollIntoView();$('name').focus({preventScroll:true})};
+$('book').onsubmit=e=>{e.preventDefault();
+ const m=`السلام عليكم، أنا ${$('name').value}\nرقم الهاتف: ${$('phone').value}\nالطلب: ${$('pick').selectedOptions[0].text}`;
+ location.href='https://wa.me/249919038899?text='+encodeURIComponent(m)};
+$('menu').onclick=()=>$('nav').classList.toggle('hidden');
+$('nav').onclick=()=>$('nav').classList.add('hidden');
+prices();filter();
+</script>
+</body>
+</html>
